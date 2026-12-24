@@ -5,6 +5,7 @@
 #   mesurer.sh compte    crée le compte test.mesure (règle 60109)
 #   mesurer.sh groupe    l'ajoute au groupe Administrateurs, puis le retire (règle 60154)
 #   mesurer.sh fichier   modifie un fichier de /srv/partage (règle 550)
+#   mesurer.sh erreur    tape un mot de passe faux à l'écran de connexion de pc01 (règle 60122)
 #   mesurer.sh partage   vide /srv/partage, puis restaure la sauvegarde
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")/.." && pwd)"
@@ -119,7 +120,7 @@ mesurer_partage() {
 }
 
 ACTION="${1:-}"
-case "$ACTION" in compte | groupe | fichier) pct push $WAZUH01 "$ICI/outils/chercher_alerte.py" /root/chercher_alerte.py ;; esac
+case "$ACTION" in compte | groupe | fichier | erreur) pct push $WAZUH01 "$ICI/outils/chercher_alerte.py" /root/chercher_alerte.py ;; esac
 case "$ACTION" in
   horloge) verifier_horloge $DC01; verifier_horloge $PC01 ;;
   compte)
@@ -141,6 +142,14 @@ case "$ACTION" in
       [ -n "$(chercher "$DEPUIS" srv01 554)" ] || arreter "Wazuh n'a pas vu la création de mesure.txt : surveillance à vérifier"
     fi
     mesurer_alerte fichier-modifie srv01 550 "" ct $SRV01 sh -c 'date +%s.%N >> /srv/partage/mesure.txt' ;;
+  erreur)
+    qm sendkey $PC01 ctrl-alt-delete # affiche le champ du mot de passe
+    sleep "${PAUSE:-5}"
+    for TOUCHE in f a u x; do qm sendkey $PC01 $TOUCHE; done
+    # Une seule erreur par essai : le compte se verrouille à 10.
+    mesurer_alerte mot-de-passe-faux pc01 60122 "tapé au clavier par Proxmox" qm sendkey $PC01 ret
+    sleep "${PAUSE:-5}"
+    qm sendkey $PC01 ret ;; # ferme le message d'erreur
   partage) mesurer_partage ;;
-  *) arreter "Action attendue : horloge, compte, groupe, fichier ou partage" ;;
+  *) arreter "Action attendue : horloge, compte, groupe, fichier, erreur ou partage" ;;
 esac

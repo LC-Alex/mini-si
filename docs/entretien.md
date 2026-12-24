@@ -2,7 +2,7 @@
 
 Dix questions qu'un recruteur peut poser. Les réponses sont des repères : à redire avec ses mots, après avoir ouvert le fichier indiqué.
 
-État au 24/12/2026 : tout est installé et configuré. Trois alertes et une panne sur deux sont mesurées. Restent le mot de passe faux sur pc01 et la reconstruction de srv01. Relire cette fiche à la fin du projet.
+État au 24/12/2026 : tout est installé et configuré. Quatre alertes et deux pannes sont mesurées. Les chiffres sont dans le README.
 
 ## 1. Pourquoi des conteneurs et des VM ?
 
@@ -72,7 +72,7 @@ Exemples dans le code : le dépôt restic n'est créé que s'il n'existe pas, et
 
 ## 9. Que détecte Wazuh ici, et que ne détecte-t-il pas ?
 
-Quatre événements sont prévus : un mot de passe faux sur pc01 (règle 60122), un compte créé dans le domaine (60109), un changement dans le groupe Administrateurs (60154) et un fichier de l'intranet modifié (550). Ce sont des règles fournies par Wazuh. J'ai ajouté la surveillance en temps réel du dossier de l'intranet. Trois sont mesurés : 2,3 s pour le compte et le groupe, 0,7 s pour le fichier. Le mot de passe faux reste à tester.
+Quatre événements sont testés : un mot de passe faux sur pc01 (règle 60122), un compte créé dans le domaine (60109), un changement dans le groupe Administrateurs (60154) et un fichier de l'intranet modifié (550). Ce sont des règles fournies par Wazuh. J'ai ajouté la surveillance en temps réel du dossier de l'intranet. Tous sont détectés : 2,3 s pour le compte et le groupe, 1,9 s pour le mot de passe, 0,7 s pour le fichier.
 
 Ce qui manque :
 

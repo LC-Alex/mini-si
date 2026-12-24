@@ -81,6 +81,12 @@ class TestMesurer(unittest.TestCase):
         code, lignes, _ = self.lancer("compte", DECALAGE="60")
         self.assertEqual((code, lignes), (1, []))
 
+    def test_erreur_ne_valide_qu_un_mot_de_passe_faux(self):
+        code, lignes, appels = self.lancer("erreur", PAUSE="0")
+        self.assertEqual((code, lignes[0]["evenement"]), (0, "mot-de-passe-faux"))
+        avant_recherche = appels.split("--depuis")[0]
+        self.assertEqual(avant_recherche.count("sendkey 120 ret"), 1)
+
     def test_partage_compte_les_fichiers_perdus(self):
         code, lignes, _ = self.lancer("partage")
         self.assertEqual(code, 0)

@@ -11,14 +11,14 @@ Des actions d'administration ordinaires, avec un compte de test créé pour ça 
 
 | Action | Agent | Règle |
 |---|---|---|
-| Alex se trompe de mot de passe à l'ouverture de session | pc01 | 60122 |
+| Un mot de passe faux à l'ouverture de session | pc01 | 60122 |
 | Créer le compte `test.mesure` | dc01 | 60109 |
 | Ajouter `test.mesure` au groupe Administrateurs, puis le retirer | dc01 | 60154 |
 | Modifier un fichier dans `/srv/partage` | srv01 | 550 |
 
 Le nom du groupe dépend de la langue : le trouver par son SID, `S-1-5-32-544`.
 
-En root sur Proxmox, `outils/mesurer.sh` fait un essai et note sa ligne : `horloge`, `compte`, `groupe`, `fichier` ou `partage`. pc01 doit être allumé. Rapatrier `docs/mesures.csv` avant de recopier le dépôt sur Proxmox.
+En root sur Proxmox, `outils/mesurer.sh` fait un essai et note sa ligne : `horloge`, `compte`, `groupe`, `fichier`, `erreur` ou `partage`. Depuis le PC, `outils/reconstruire-srv01.sh` détruit et recrée srv01, après accord d'Alex. pc01 doit être allumé. Rapatrier `docs/mesures.csv` avant de recopier le dépôt sur Proxmox.
 
 À la main, pour chaque essai : noter l'heure avec son fuseau juste avant, agir, puis sur wazuh01 :
 

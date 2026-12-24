@@ -1,6 +1,6 @@
 # mini-si
 
-> **En construction.** Les résultats seront ajoutés quand ils auront été mesurés.
+> **En construction.** Le labo est installé et mesuré. Il reste à relire le projet et à remplir « Qui a fait quoi ».
 
 Un petit SI d'entreprise sur Proxmox, décrit en code : pare-feu et VLAN, Active Directory, poste Windows, serveur Linux et SIEM.
 
@@ -43,11 +43,11 @@ Total : 9,5 Go, dans un Proxmox à 12 Go.
 
 ## Résultats
 
-Médianes de trois ou quatre essais valides, faits le 24/12/2026 sur un i7-9700K avec un disque dur. Les lignes vides ne sont pas encore mesurées. Tous les essais, ratés compris, sont dans [mesures.csv](docs/mesures.csv).
+Médianes de deux à quatre essais valides, faits le 24/12/2026 sur un i7-9700K avec un disque dur. Tous les essais, ratés compris, sont dans [mesures.csv](docs/mesures.csv), et de vraies sorties dans [preuves.md](docs/preuves.md).
 
 | Événement provoqué | Alerte attendue | Détecté en |
 |---|---|---|
-| Mot de passe faux sur pc01 | 60122 | |
+| Mot de passe faux sur pc01 | 60122 | 1,9 s |
 | Compte créé dans le domaine | 60109 | 2,3 s |
 | Compte ajouté au groupe Administrateurs | 60154 | 2,3 s |
 | Fichier de l'intranet modifié | 550 | 0,7 s |
@@ -55,13 +55,15 @@ Médianes de trois ou quatre essais valides, faits le 24/12/2026 sur un i7-9700K
 | Panne | Remise en route en | Données perdues |
 |---|---|---|
 | Données de l'intranet effacées | 10 s | aucune |
-| srv01 détruit puis recréé par Terraform | | |
+| srv01 détruit puis recréé par Terraform | 1 min 47 s | aucune |
 
 À lire avec prudence :
 
 - Sur dc01, le délai comprend le lancement de PowerShell, environ 2 secondes. La détection elle-même est plus rapide.
 - La restauration porte sur trois petits fichiers, sauvegardés juste avant. Un vrai serveur de fichiers prendrait plus de temps, et perdrait ce qui a changé depuis la dernière nuit.
-- Trois essais sont écartés : deux avec une horloge instable, un où dc01 n'a pas répondu à temps à Proxmox.
+- srv01 a été recréé trois fois : un échec, puis 100 s et 114 s. L'échec venait du pare-feu, qui gardait l'ancienne carte réseau en mémoire.
+- Les actions sont lancées par des scripts, y compris le mot de passe faux, tapé au clavier virtuel de pc01.
+- Trois essais d'alertes sont écartés : deux avec une horloge instable, un où dc01 n'a pas répondu à temps à Proxmox.
 
 ## Lancer le projet
 
@@ -96,7 +98,9 @@ ansible-playbook verifier.yml   # après l'agent Wazuh sur Windows
 
 - Proxmox tourne dans une autre VM : c'est plus lent qu'en vrai.
 - Tout est sur une seule machine : si son disque meurt, les sauvegardes aussi.
+- Le mot de passe des sauvegardes n'est que sur adm01, avec elles : si adm01 est perdu, elles sont illisibles.
 - Il n'y a qu'un contrôleur de domaine.
+- Windows n'a pas reçu ses mises à jour, et OPNsense tourne avec 2 Go de RAM alors que 3 sont conseillés.
 - La préparation d'adm01 et le lancement des scripts Windows se font encore à la main.
 - L'intranet est en HTTP, sur un réseau de labo fermé.
 

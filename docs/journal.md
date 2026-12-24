@@ -50,3 +50,5 @@ Pendant les mesures (24/12/2026) :
   Solution : `02-objets.ps1` le règle sur un serveur de temps d'Internet.
 - **Un essai sur dc01 a échoué sans réponse** (`guest-exec-status failed - got timeout`). Proxmox attend 5 secondes et Windows, chargé, n'a pas répondu à temps.
   Solution : l'essai est noté comme raté et un autre est fait. Non reproduit en 14 commandes.
+- **srv01 recréé, mais injoignable.** Le pare-feu garde 20 minutes l'ancienne carte réseau de srv01 en mémoire (table ARP).
+  Solution : un `ping` depuis le nouveau srv01 lui montre la nouvelle carte. `reconstruire-srv01.sh` le fait.

@@ -16,7 +16,7 @@ Ansible tourne dans adm01 : pas besoin de WSL sur le PC.
 
 ## 2. Pare-feu
 
-Mettre la clé API dans `/root/.mini-si/opnsense.key` et le certificat d'OPNsense dans `/root/.mini-si/opnsense-ca.pem` (droits 600). Le certificat doit être valable pour `10.10.30.1` : en créer un depuis l'autorité interne d'OPNsense si besoin.
+Mettre la clé API dans `/root/.mini-si/opnsense.key` et le certificat d'OPNsense dans `/root/.mini-si/opnsense-ca.pem` (droits 600). `configurer-fw.sh` les a créés tous les deux dans `/root/mini-si` sur Proxmox : les copier avec `pct push`.
 
 Snapshot de fw01, puis `ansible-playbook parefeu.yml` deux fois. La version de la collection doit correspondre à celle d'OPNsense.
 

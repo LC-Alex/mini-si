@@ -28,11 +28,11 @@
 - [x] `verifier.yml` sans échec, première sauvegarde réussie
 
 ## Phase 4 : mesurer
-- [ ] Quatre alertes mesurées, trois essais chacune
-- [ ] Deux pannes mesurées, trois essais chacune
+- [x] Quatre alertes mesurées, trois essais chacune
+- [x] Deux pannes mesurées, trois essais chacune (srv01 : un échec, deux réussites)
 
 ## Phase 5 : publier
-- [ ] README complété avec les mesures et les limites constatées
+- [x] README complété avec les mesures et les limites constatées
 - [ ] Captures relues : aucun mot de passe ni élément personnel
 - [ ] Contrôle GitHub Actions vert sur le dépôt privé
 - [ ] Fiche `docs/entretien.md` relue avec Alex
