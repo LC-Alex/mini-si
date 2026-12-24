@@ -10,13 +10,13 @@
 
 ## Phase 1 : Proxmox
 - [x] Proxmox VE installé, `pveversion` répond en SSH
-- [ ] `/dev/kvm` existe dans la VM `pve`
+- [x] `/dev/kvm` existe dans la VM `pve`
 - [x] `preparer-pve.sh` lancé deux fois sans erreur
 
 ## Phase 2 : machines
-- [ ] `terraform plan` relu, puis `apply` réussi
-- [ ] Deuxième `terraform plan` : aucun changement
-- [ ] OPNsense : cartes assignées, adresses posées, Internet joignable depuis adm01
+- [x] `terraform plan` relu, puis `apply` réussi
+- [x] Deuxième `terraform plan` : aucun changement
+- [x] OPNsense : cartes assignées, adresses posées, Internet joignable depuis adm01
 - [ ] dc01 installé, puis pc01
 - [ ] Un snapshot `propre` de fw01, dc01 et pc01 (les conteneurs se recréent avec Terraform)
 

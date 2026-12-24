@@ -16,6 +16,15 @@ Défauts trouvés à la relecture, avant tout déploiement :
 Pendant l'installation de Proxmox (24/12/2026) :
 
 - **Virtualisation bloquée.** Dans la VM `pve`, `grep -c vmx /proc/cpuinfo` donne 0 et `/dev/kvm` n'existe pas : l'hyperviseur de Windows, démarré depuis l'installation de WSL 2, garde la virtualisation pour lui.
-  Solution prévue : `bcdedit /set hypervisorlaunchtype off`, avec l'accord d'Alex. Retour en arrière : `auto`.
+  Solution : `bcdedit /set hypervisorlaunchtype off` avec l'accord d'Alex, redémarrage, puis `vhv.enable = "TRUE"` dans le `.vmx`. Retour en arrière : `auto`.
 - **DNS vide après le passage en adresse fixe.** Plus aucun client DHCP ne remplit `/etc/resolv.conf`.
   Solution : `installer-pve.sh` ajoute la passerelle NAT comme DNS si aucun n'est présent.
+
+Pendant la création des machines (24/12/2026) :
+
+- **Le deuxième `terraform plan` voulait modifier les VM Windows.** Proxmox fige lui-même la version de carte mère de ces VM.
+  Solution : l'écrire dans `main.tf` avec `machine`.
+- **OPNsense demandait des réponses à la console.** Au premier démarrage, il sait importer un `config.xml` depuis un CD.
+  Solution : `proxmox/configurer-fw.sh` fabrique ce CD et répond par le port série.
+- **Clé API refusée (401).** OPNsense 26.7 veut exactement `clé|empreinte` ; les versions suivantes acceptent des champs en plus.
+  Solution : n'écrire que ces deux champs, et tester l'API à la fin du script.

@@ -58,15 +58,9 @@ Si un droit manque, l'ajouter au rôle `MiniSI` dans `preparer-pve.sh`. Ne pas p
 
 ## 4. OPNsense, premier démarrage
 
-Alex ouvre la console de fw01 dans Proxmox. L'identifiant de départ est dans la documentation d'OPNsense.
+`bash proxmox/configurer-fw.sh CLE_SSH.pub`, en root sur Proxmox : cartes, adresses, certificat, clé API limitée aux règles et SSH par clé, sans rien taper. `vtnet0` = WAN, `vtnet1` = LAN (admin), `vtnet2` = OPT1 (serveurs), `vtnet3` = OPT2 (postes). Les secrets restent dans `/root/mini-si`. Le script refuse de repasser sur un pare-feu déjà configuré.
 
-1. Assigner : `vtnet0` = WAN, `vtnet1` = LAN, `vtnet2` = OPT1, `vtnet3` = OPT2. Pas de VLAN à créer ici : Proxmox pose déjà les étiquettes.
-2. Adresses : LAN 10.10.30.1/24, OPT1 10.10.10.1/24, OPT2 10.10.20.1/24. Pas de DHCP.
-3. Interface web par un tunnel : `ssh -L 8443:10.10.30.1:443 root@ADRESSE`, puis `https://localhost:8443`.
-4. Changer le mot de passe. Le WAN est ici un réseau privé : décocher « Block private networks » sur WAN.
-5. Créer un utilisateur réservé à l'API, avec les seuls droits du pare-feu, et télécharger sa clé.
-
-Vérifier : `pct exec 130 -- curl -sI https://ubuntu.com` répond.
+Accès depuis le PC : `ssh -J root@ADRESSE root@10.10.30.1`, ou le web par `ssh -L 8443:10.10.30.1:443 root@ADRESSE`.
 
 ## 5. Windows
 

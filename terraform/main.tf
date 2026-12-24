@@ -60,9 +60,11 @@ resource "proxmox_virtual_environment_vm" "opnsense" {
 }
 
 resource "proxmox_virtual_environment_vm" "windows" {
-  for_each        = local.windows
-  name            = each.key
-  vm_id           = each.value.id
+  for_each = local.windows
+  name     = each.key
+  vm_id    = each.value.id
+  # Version figée, comme Proxmox le fait pour Windows : le matériel ne change pas après une mise à jour.
+  machine         = "pc-i440fx-11.1"
   node_name       = var.noeud
   pool_id         = "mini-si"
   on_boot         = false
