@@ -17,15 +17,15 @@
 - [x] `terraform plan` relu, puis `apply` réussi
 - [x] Deuxième `terraform plan` : aucun changement
 - [x] OPNsense : cartes assignées, adresses posées, Internet joignable depuis adm01
-- [ ] dc01 installé, puis pc01
-- [ ] Un snapshot `propre` de fw01, dc01 et pc01 (les conteneurs se recréent avec Terraform)
+- [x] dc01 installé, puis pc01
+- [x] Un snapshot `propre` de fw01, dc01 et pc01 (les conteneurs se recréent avec Terraform)
 
 ## Phase 3 : configuration
 - [x] `parefeu.yml` passé deux fois, la deuxième avec `changed=0`
-- [ ] Domaine créé, `02-objets.ps1` lancé deux fois, 4 utilisateurs les deux fois
-- [ ] pc01 dans le domaine
+- [x] Domaine créé, `02-objets.ps1` lancé deux fois, 4 utilisateurs les deux fois
+- [x] pc01 dans le domaine
 - [x] `site.yml` passé deux fois, la deuxième avec `changed=0`
-- [ ] `verifier.yml` sans échec, première sauvegarde réussie
+- [x] `verifier.yml` sans échec, première sauvegarde réussie
 
 ## Phase 4 : mesurer
 - [ ] Quatre alertes mesurées, trois essais chacune

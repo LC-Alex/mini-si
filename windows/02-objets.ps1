@@ -31,4 +31,9 @@ foreach ($u in Import-Csv -Path $Csv -Encoding UTF8) {
 # Politique du domaine : longueur d'abord, verrouillage après 10 essais.
 Set-ADDefaultDomainPasswordPolicy -Identity (Get-ADDomain).DNSRoot -MinPasswordLength 14 `
   -ComplexityEnabled $true -LockoutThreshold 10 -LockoutDuration '00:15:00' -LockoutObservationWindow '00:15:00'
+# dc01 est le DNS du domaine : les noms qu'il ne connaît pas (Internet) partent vers 1.1.1.1.
+Set-DnsServerForwarder -IPAddress 1.1.1.1
+# Tout le domaine prend l'heure de dc01 : il la lit lui-même sur Internet. 0x8 = simple client.
+w32tm /config /manualpeerlist:'fr.pool.ntp.org,0x8' /syncfromflags:manual /reliable:yes /update | Out-Null
+if ($LASTEXITCODE) { throw 'Réglage de l''heure refusé' }
 "Utilisateurs : $((Get-ADUser -Filter * -SearchBase "OU=Utilisateurs,$base" | Measure-Object).Count)"

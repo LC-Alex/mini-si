@@ -37,3 +37,14 @@ Pendant la configuration (24/12/2026) :
   Solution : lancer avec `pct exec 130 -- env LC_ALL=C.UTF-8 ...`.
 - **`site.yml` changeait toujours une chose après une sauvegarde.** `rsync -a` donnait à la copie privée d'adm01 les droits du dossier de srv01.
   Solution : `rsync -rlt`, qui ne recopie pas les droits. La restauration pose déjà les siens.
+- **Fin d'installation de Windows annoncée trop tôt.** L'agent invité répond avant que le premier script ait effacé le mot de passe.
+  Solution : ce script crée `C:\mini-si\pret` en dernier, et `installer-windows.sh` attend ce fichier.
+- **Impossible de mettre à jour un script dans dc01.** Les fichiers copiés depuis un CD restent en lecture seule.
+  Solution : `00-premier-demarrage.ps1` enlève cet attribut.
+
+Pendant les mesures (24/12/2026) :
+
+- **L'horloge de Proxmox sautait de plusieurs secondes.** VMware et `chrony` la réglaient en même temps. Les deux premiers essais sont écartés.
+  Solution : `installer-pve.sh` coupe la synchronisation de VMware et garde `chrony`.
+- **dc01 avait 10 secondes d'avance.** Il ne lisait l'heure nulle part, alors que tout le domaine la prend chez lui.
+  Solution : `02-objets.ps1` le règle sur un serveur de temps d'Internet.

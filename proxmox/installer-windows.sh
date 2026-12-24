@@ -20,7 +20,8 @@ case "$ACTION" in
     qm start "$ID"
     echo "Installation lancée. Sur un disque dur, compter jusqu'à deux heures."
     for _ in $(seq 180); do
-      if qm agent "$ID" ping >/dev/null 2>&1; then touch "/root/mini-si/$NOM.installe"; echo "$NOM répond"; exit 0; fi
+      # L'agent répond avant la fin du premier script : attendre le fichier que celui-ci crée en dernier.
+      if qm guest exec "$ID" -- cmd /c 'if not exist C:\mini-si\pret exit 1' 2>/dev/null | grep -q '"exitcode" : 0'; then touch "/root/mini-si/$NOM.installe"; echo "$NOM répond"; exit 0; fi
       sleep 60
     done
     echo "Pas de réponse après 3 heures : regarder l'écran dans Proxmox" >&2; exit 1 ;;

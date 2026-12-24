@@ -57,6 +57,8 @@ EOF
     echo "postfix postfix/main_mailer_type select Local only" | debconf-set-selections
     echo "postfix postfix/mailname string pve.mini-si.test" | debconf-set-selections
     apt-get install -y -q proxmox-ve postfix open-iscsi chrony
+    # Un seul service règle l'heure : VMware et chrony ensemble la font sauter et faussent les mesures.
+    if command -v vmware-toolbox-cmd >/dev/null; then vmware-toolbox-cmd timesync disable; fi
     apt-get remove -y -q linux-image-amd64 'linux-image-6.12*' os-prober || true
     update-grub
     # Ce dépôt demande un abonnement : sans lui, chaque mise à jour échouerait.
