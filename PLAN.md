@@ -3,7 +3,7 @@
 ## Phase 0 : préparer
 - [x] Choix d'Alex : Proxmox dans VMware, sur ce PC
 - [x] Les outils `vmws` répondent : `vm_list` renvoie une liste
-- [ ] État de VBS lu ; si elle bloque, décision d'Alex notée
+- [x] État de VBS lu : elle bloque. Alex accepte de couper l'hyperviseur Windows pendant le projet (24/12/2026)
 - [x] `outils/garde-fou.ps1 -RamMo 12288 -DisqueGo 90` affiche FEU VERT
 - [ ] ISO Windows Server 2022, virtio-win, Debian 13 netinst et image nano d'OPNsense présentes, empreintes vérifiées (reste : virtio-win et Windows Server, sans empreinte officielle trouvée)
 - [x] Terraform installé, dépôt Git local créé
