@@ -19,6 +19,14 @@
       loop: [53, 389]
       tags: windows
 
+    - name: L'API de Wazuh est fermée au réseau
+      ansible.builtin.wait_for:
+        host: "{{ ip_wazuh }}"
+        port: 55000
+        timeout: 4
+      register: api
+      failed_when: api is not failed
+
 - name: Vérifier le cloisonnement depuis srv01
   hosts: serveurs
   gather_facts: false

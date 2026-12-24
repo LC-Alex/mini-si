@@ -44,6 +44,14 @@
     mode: "0660"
   notify: Relancer Wazuh
 
+# L'API garde des mots de passe d'usine connus, et rien ne s'en sert ici.
+- name: Fermer l'API de Wazuh au réseau
+  ansible.builtin.lineinfile:
+    path: /var/ossec/api/configuration/api.yaml
+    regexp: '^#?\s*host:'
+    line: "host: ['127.0.0.1']"
+  notify: Relancer Wazuh
+
 - name: Démarrer Wazuh
   ansible.builtin.service:
     name: wazuh-manager

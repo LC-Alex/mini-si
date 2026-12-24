@@ -100,13 +100,14 @@ ansible-playbook verifier.yml   # après l'agent Wazuh sur Windows
 - Tout est sur une seule machine : si son disque meurt, les sauvegardes aussi.
 - Le mot de passe des sauvegardes n'est que sur adm01, avec elles : si adm01 est perdu, elles sont illisibles.
 - Il n'y a qu'un contrôleur de domaine.
+- L'API de Wazuh garde ses mots de passe d'usine : elle n'écoute donc que sur wazuh01 lui-même.
 - Windows n'a pas reçu ses mises à jour, et OPNsense tourne avec 2 Go de RAM alors que 3 sont conseillés.
 - La préparation d'adm01 et le lancement des scripts Windows se font encore à la main.
 - L'intranet est en HTTP, sur un réseau de labo fermé.
 
 ## Qui a fait quoi
 
-J'ai fait ce projet à deux, avec Claude Code, une IA qui écrit et exécute du code.
+J'ai fait ce projet avec Claude Code, une IA qui écrit et exécute du code. Nous avons travaillé ensemble : je fixe le but et les limites, il réalise, je tranche.
 
-- **Moi :** j'ai voulu ce projet et fixé son but. J'ai choisi de faire tourner Proxmox dans VMware sur mon PC, accepté de couper l'hyperviseur de Windows, et donné mon accord avant chaque destruction de données ou de machine.
-- **Claude Code :** il a écrit la plus grande partie du code et de la documentation, installé les machines, cherché les pannes et lancé les mesures.
+- **Moi :** j'ai voulu ce projet et fixé son but. J'ai préparé l'outil qui permet à Claude Code de piloter VMware : il a servi à créer et préparer la VM Proxmox sans toucher à la fenêtre de VMware. Cet outil part de [vmws-mcp](https://github.com/Fabien-Aly/vmws-mcp) de Fabien-Aly, et j'y ai ajouté entre autres la création d'autres systèmes, le contrôle de la RAM et un installateur. J'ai aussi choisi de faire tourner Proxmox dans VMware sur mon PC, accepté de couper l'hyperviseur de Windows, et donné mon accord avant chaque destruction de données ou de machine.
+- **Claude Code :** il a écrit la plus grande partie du code et de la documentation de ce dépôt, installé les machines, cherché les pannes et lancé les mesures.

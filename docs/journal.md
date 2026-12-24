@@ -52,3 +52,8 @@ Pendant les mesures (24/12/2026) :
   Solution : l'essai est noté comme raté et un autre est fait. Non reproduit en 14 commandes.
 - **srv01 recréé, mais injoignable.** Le pare-feu garde 20 minutes l'ancienne carte réseau de srv01 en mémoire (table ARP).
   Solution : un `ping` depuis le nouveau srv01 lui montre la nouvelle carte. `reconstruire-srv01.sh` le fait.
+
+Pendant l'audit avant de montrer le projet (24/12/2026) :
+
+- **L'API de Wazuh était ouverte à toute la zone admin**, avec ses mots de passe d'usine. Le pare-feu la bloquait déjà pour les serveurs et les postes.
+  Solution : elle n'écoute plus que sur `127.0.0.1`, et `verifier.yml` le contrôle.
