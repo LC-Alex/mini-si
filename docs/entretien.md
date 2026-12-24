@@ -2,7 +2,7 @@
 
 Dix questions qu'un recruteur peut poser. Les réponses sont des repères : à redire avec ses mots, après avoir ouvert le fichier indiqué.
 
-État au 24/12/2026 : les machines Linux et le pare-feu sont créés. Windows, Ansible, les alertes et les pannes restent à faire et à mesurer. Relire cette fiche à la fin du projet.
+État au 24/12/2026 : tout est installé et configuré. Trois alertes et une panne sur deux sont mesurées. Restent le mot de passe faux sur pc01 et la reconstruction de srv01. Relire cette fiche à la fin du projet.
 
 ## 1. Pourquoi des conteneurs et des VM ?
 
