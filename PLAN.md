@@ -9,9 +9,9 @@
 - [x] Terraform installé, dépôt Git local créé
 
 ## Phase 1 : Proxmox
-- [ ] Proxmox VE installé, `pveversion` répond en SSH
+- [x] Proxmox VE installé, `pveversion` répond en SSH
 - [ ] `/dev/kvm` existe dans la VM `pve`
-- [ ] `preparer-pve.sh` lancé deux fois sans erreur
+- [x] `preparer-pve.sh` lancé deux fois sans erreur
 
 ## Phase 2 : machines
 - [ ] `terraform plan` relu, puis `apply` réussi
