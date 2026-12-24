@@ -12,7 +12,7 @@ jobs:
       - name: Tests et scripts
         run: |
           python3 -m unittest discover -s tests
-          shellcheck proxmox/*.sh
+          shellcheck proxmox/*.sh outils/*.sh
       - name: Ansible
         working-directory: ansible
         run: |

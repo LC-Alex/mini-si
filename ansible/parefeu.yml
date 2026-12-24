@@ -12,6 +12,11 @@
     oxlorg.opnsense.rule:
       reload: true  # sinon la règle est enregistrée mais pas appliquée
   tasks:
+    - name: Installer ce que la collection utilise pour parler à l'API
+      ansible.builtin.apt:
+        name: [python3-httpx, python3-h2]  # h2 : la collection parle en HTTP/2
+        state: present
+
     - name: Autoriser les flux internes
       oxlorg.opnsense.rule:
         description: "mini-si {{ item.0.nom }} {{ item.1 }}"

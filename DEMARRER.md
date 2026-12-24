@@ -12,6 +12,6 @@ Pour reprendre un autre jour : « Continue le projet mini-si ».
 
 ## Ce que toi seul peux faire
 
-- Assigner les cartes d'OPNsense au premier démarrage, en suivant ce que Claude te dit.
+- Relire les alertes et les mesures avec Claude (OPNsense se configure tout seul).
 - Choisir et saisir les mots de passe.
 - Dire oui avant une suppression, un changement de sécurité de Windows ou la publication sur GitHub.

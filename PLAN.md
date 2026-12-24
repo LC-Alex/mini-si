@@ -21,10 +21,10 @@
 - [ ] Un snapshot `propre` de fw01, dc01 et pc01 (les conteneurs se recréent avec Terraform)
 
 ## Phase 3 : configuration
-- [ ] `parefeu.yml` passé deux fois, la deuxième avec `changed=0`
+- [x] `parefeu.yml` passé deux fois, la deuxième avec `changed=0`
 - [ ] Domaine créé, `02-objets.ps1` lancé deux fois, 4 utilisateurs les deux fois
 - [ ] pc01 dans le domaine
-- [ ] `site.yml` passé deux fois, la deuxième avec `changed=0`
+- [x] `site.yml` passé deux fois, la deuxième avec `changed=0`
 - [ ] `verifier.yml` sans échec, première sauvegarde réussie
 
 ## Phase 4 : mesurer

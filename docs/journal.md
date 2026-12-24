@@ -28,3 +28,12 @@ Pendant la création des machines (24/12/2026) :
   Solution : `proxmox/configurer-fw.sh` fabrique ce CD et répond par le port série.
 - **Clé API refusée (401).** OPNsense 26.7 veut exactement `clé|empreinte` ; les versions suivantes acceptent des champs en plus.
   Solution : n'écrire que ces deux champs, et tester l'API à la fin du script.
+
+Pendant la configuration (24/12/2026) :
+
+- **`parefeu.yml` échouait sur chaque règle.** La collection parle à OPNsense en HTTP/2 et il lui manquait un paquet Python.
+  Solution : `parefeu.yml` installe lui-même `python3-httpx` et `python3-h2`.
+- **Ansible refusait de démarrer dans adm01** (`unsupported locale setting`). `pct exec` transmet la langue de Proxmox, absente du conteneur.
+  Solution : lancer avec `pct exec 130 -- env LC_ALL=C.UTF-8 ...`.
+- **`site.yml` changeait toujours une chose après une sauvegarde.** `rsync -a` donnait à la copie privée d'adm01 les droits du dossier de srv01.
+  Solution : `rsync -rlt`, qui ne recopie pas les droits. La restauration pose déjà les siens.

@@ -1,4 +1,5 @@
 ---
+# Tant que Windows n'est pas prêt : ansible-playbook verifier.yml --skip-tags windows
 - name: Vérifier les services depuis adm01
   hosts: administration
   gather_facts: false
@@ -16,6 +17,7 @@
         port: "{{ item }}"
         timeout: 5
       loop: [53, 389]
+      tags: windows
 
 - name: Vérifier le cloisonnement depuis srv01
   hosts: serveurs
@@ -38,7 +40,13 @@
       register: agents
       changed_when: false
 
-    - name: Les quatre machines sont actives
+    - name: Les machines Linux sont actives
       ansible.builtin.assert:
         that: agents.stdout_lines | select('search', '(?i)' ~ item ~ '.*Active') | list | length == 1
-      loop: [adm01, srv01, dc01, pc01]
+      loop: [adm01, srv01]
+
+    - name: Les machines Windows sont actives
+      ansible.builtin.assert:
+        that: agents.stdout_lines | select('search', '(?i)' ~ item ~ '.*Active') | list | length == 1
+      loop: [dc01, pc01]
+      tags: windows

@@ -8,7 +8,8 @@ HOTES="/root/.ssh/known_hosts"
 SOURCE="${SOURCE:-{{ ansible_user }}@{{ ip_srv }}:{{ dossier_donnees }}/}"
 COPIE={{ copie_sauvegarde }}
 
-rsync -a --delete -e "ssh -i $CLE -o UserKnownHostsFile=$HOTES -o BatchMode=yes" "$SOURCE" "$COPIE/"
+# -rlt : sans recopier les droits de srv01, pour que la copie reste privée (0700).
+rsync -rlt --delete -e "ssh -i $CLE -o UserKnownHostsFile=$HOTES -o BatchMode=yes" "$SOURCE" "$COPIE/"
 # Une source vide ressemble à une panne : ne pas l'enregistrer comme une bonne sauvegarde.
 [ -s "$COPIE/index.html" ] || { echo "Source vide, sauvegarde refusée" >&2; exit 1; }
 cd "$COPIE"
