@@ -18,7 +18,9 @@ Des actions d'administration ordinaires, avec un compte de test créé pour ça 
 
 Le nom du groupe dépend de la langue : le trouver par son SID, `S-1-5-32-544`.
 
-Pour chaque essai : noter l'heure avec son fuseau juste avant, agir, puis sur wazuh01 :
+En root sur Proxmox, `outils/mesurer.sh` fait un essai et note sa ligne : `horloge`, `compte`, `groupe`, `fichier` ou `partage`. pc01 doit être allumé. Rapatrier `docs/mesures.csv` avant de recopier le dépôt sur Proxmox.
+
+À la main, pour chaque essai : noter l'heure avec son fuseau juste avant, agir, puis sur wazuh01 :
 
 ```bash
 python3 chercher_alerte.py --depuis HEURE --agent dc01 --regle 60109

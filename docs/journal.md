@@ -48,3 +48,5 @@ Pendant les mesures (24/12/2026) :
   Solution : `installer-pve.sh` coupe la synchronisation de VMware et garde `chrony`.
 - **dc01 avait 10 secondes d'avance.** Il ne lisait l'heure nulle part, alors que tout le domaine la prend chez lui.
   Solution : `02-objets.ps1` le règle sur un serveur de temps d'Internet.
+- **Un essai sur dc01 a échoué sans réponse** (`guest-exec-status failed - got timeout`). Proxmox attend 5 secondes et Windows, chargé, n'a pas répondu à temps.
+  Solution : l'essai est noté comme raté et un autre est fait. Non reproduit en 14 commandes.

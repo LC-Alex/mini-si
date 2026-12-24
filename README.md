@@ -43,19 +43,25 @@ Total : 9,5 Go, dans un Proxmox à 12 Go.
 
 ## Résultats
 
-À remplir avec de vraies mesures.
+Médianes de trois ou quatre essais valides, faits le 24/12/2026 sur un i7-9700K avec un disque dur. Les lignes vides ne sont pas encore mesurées. Tous les essais, ratés compris, sont dans [mesures.csv](docs/mesures.csv).
 
 | Événement provoqué | Alerte attendue | Détecté en |
 |---|---|---|
 | Mot de passe faux sur pc01 | 60122 | |
-| Compte créé dans le domaine | 60109 | |
-| Compte ajouté au groupe Administrateurs | 60154 | |
-| Fichier de l'intranet modifié | 550 | |
+| Compte créé dans le domaine | 60109 | 2,3 s |
+| Compte ajouté au groupe Administrateurs | 60154 | 2,3 s |
+| Fichier de l'intranet modifié | 550 | 0,7 s |
 
 | Panne | Remise en route en | Données perdues |
 |---|---|---|
-| Données de l'intranet effacées | | |
+| Données de l'intranet effacées | 10 s | aucune |
 | srv01 détruit puis recréé par Terraform | | |
+
+À lire avec prudence :
+
+- Sur dc01, le délai comprend le lancement de PowerShell, environ 2 secondes. La détection elle-même est plus rapide.
+- La restauration porte sur trois petits fichiers, sauvegardés juste avant. Un vrai serveur de fichiers prendrait plus de temps, et perdrait ce qui a changé depuis la dernière nuit.
+- Trois essais sont écartés : deux avec une horloge instable, un où dc01 n'a pas répondu à temps à Proxmox.
 
 ## Lancer le projet
 

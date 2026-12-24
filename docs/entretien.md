@@ -64,7 +64,7 @@ La solution a été de ne plus lancer cet hyperviseur au démarrage, puis d'acti
 
 ## 8. Que veut dire idempotent, et comment le vérifier ?
 
-On peut relancer le code : si tout est déjà en place, il ne change rien. Je lance donc deux fois. Le deuxième `terraform plan` n'annonce aucun changement. Pour Ansible, j'attends `changed=0` au deuxième passage ; ce test reste à faire.
+On peut relancer le code : si tout est déjà en place, il ne change rien. Je lance donc deux fois. Le deuxième `terraform plan` n'annonce aucun changement. Pour Ansible, le deuxième passage donne `changed=0`. Ce test a servi : il a révélé que la sauvegarde changeait les droits d'un dossier privé.
 
 Exemples dans le code : le dépôt restic n'est créé que s'il n'existe pas, et la page de l'intranet n'est jamais écrasée (`force: false`). Une exception voulue : `configurer-fw.sh` remet le disque du pare-feu à neuf, donc il refuse de repasser sur un pare-feu déjà configuré.
 
@@ -72,7 +72,7 @@ Exemples dans le code : le dépôt restic n'est créé que s'il n'existe pas, et
 
 ## 9. Que détecte Wazuh ici, et que ne détecte-t-il pas ?
 
-Quatre événements seront testés : un mot de passe faux sur pc01 (règle 60122), un compte créé dans le domaine (60109), un changement dans le groupe Administrateurs (60154) et un fichier de l'intranet modifié (550). Ce sont des règles fournies par Wazuh. J'ai ajouté la surveillance en temps réel du dossier de l'intranet. Les délais ne sont pas encore mesurés.
+Quatre événements sont prévus : un mot de passe faux sur pc01 (règle 60122), un compte créé dans le domaine (60109), un changement dans le groupe Administrateurs (60154) et un fichier de l'intranet modifié (550). Ce sont des règles fournies par Wazuh. J'ai ajouté la surveillance en temps réel du dossier de l'intranet. Trois sont mesurés : 2,3 s pour le compte et le groupe, 0,7 s pour le fichier. Le mot de passe faux reste à tester.
 
 Ce qui manque :
 

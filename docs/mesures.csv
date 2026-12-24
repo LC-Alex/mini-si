@@ -1,1 +1,20 @@
 date,type,evenement,essai,delai_s,fichiers_perdus,remarque
+2026-12-24T12:41:13.239+01:00,alerte,compte-cree,1,,,écarté : horloge de Proxmox instable
+2026-12-24T12:41:25.395+01:00,alerte,fichier-modifie,1,,,écarté : horloge de Proxmox instable
+2026-12-24T12:48:26.185+01:00,alerte,groupe-ajout,1,2.3,,lancement de PowerShell compris
+2026-12-24T12:48:32.960+01:00,alerte,groupe-retrait,1,,,action en échec
+2026-12-24T12:49:48.471+01:00,alerte,groupe-ajout,2,2.3,,lancement de PowerShell compris
+2026-12-24T12:49:51.226+01:00,alerte,groupe-retrait,2,2.3,,lancement de PowerShell compris
+2026-12-24T12:50:02.908+01:00,alerte,compte-cree,2,2.3,,lancement de PowerShell compris
+2026-12-24T12:50:07.533+01:00,alerte,fichier-modifie,2,0.7,,
+2026-12-24T12:50:19.255+01:00,alerte,groupe-ajout,3,2.4,,lancement de PowerShell compris
+2026-12-24T12:50:24.827+01:00,alerte,groupe-retrait,3,2.3,,lancement de PowerShell compris
+2026-12-24T12:50:33.340+01:00,alerte,compte-cree,3,2.3,,lancement de PowerShell compris
+2026-12-24T12:50:40.702+01:00,alerte,fichier-modifie,3,0.7,,
+2026-12-24T12:50:49.124+01:00,alerte,groupe-ajout,4,2.2,,lancement de PowerShell compris
+2026-12-24T12:50:54.340+01:00,alerte,groupe-retrait,4,2.2,,lancement de PowerShell compris
+2026-12-24T12:51:05.606+01:00,alerte,compte-cree,4,2.2,,lancement de PowerShell compris
+2026-12-24T12:51:10.241+01:00,alerte,fichier-modifie,4,0.7,,
+2026-12-24T12:51:54.140+01:00,panne,partage-vide,1,10,0,
+2026-12-24T12:52:28.621+01:00,panne,partage-vide,2,10,0,
+2026-12-24T12:52:53.905+01:00,panne,partage-vide,3,10,0,
