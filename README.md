@@ -1,6 +1,6 @@
 # mini-si
 
-> **En construction.** Le labo est installé et mesuré. Il reste à relire le projet et à remplir « Qui a fait quoi ».
+> **En construction.** Le labo est installé et mesuré. Il reste à relire le projet.
 
 Un petit SI d'entreprise sur Proxmox, décrit en code : pare-feu et VLAN, Active Directory, poste Windows, serveur Linux et SIEM.
 
@@ -106,4 +106,7 @@ ansible-playbook verifier.yml   # après l'agent Wazuh sur Windows
 
 ## Qui a fait quoi
 
-À remplir : ce que j'ai choisi, vérifié et mesuré, et ce que Claude Code a écrit.
+J'ai fait ce projet à deux, avec Claude Code, une IA qui écrit et exécute du code.
+
+- **Moi :** j'ai voulu ce projet et fixé son but. J'ai choisi de faire tourner Proxmox dans VMware sur mon PC, accepté de couper l'hyperviseur de Windows, et donné mon accord avant chaque destruction de données ou de machine.
+- **Claude Code :** il a écrit la plus grande partie du code et de la documentation, installé les machines, cherché les pannes et lancé les mesures.
