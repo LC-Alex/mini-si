@@ -34,6 +34,6 @@
 ## Phase 5 : publier
 - [x] README complété avec les mesures et les limites constatées
 - [ ] Captures relues : aucun mot de passe ni élément personnel
-- [ ] Contrôle GitHub Actions vert sur le dépôt privé
+- [x] Contrôle GitHub Actions vert sur le dépôt privé
 - [ ] Fiche `docs/entretien.md` relue avec Alex
-- [ ] Accord d'Alex, puis dépôt public
+- [x] Accord d'Alex, puis dépôt public
