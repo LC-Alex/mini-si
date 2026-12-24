@@ -30,6 +30,8 @@ terraform -chdir=terraform show -json "$PLAN" | python -c 'import json, sys
 touches = [r["address"] for r in json.load(sys.stdin)["resource_changes"] if r["change"]["actions"] not in (["no-op"], ["read"])]
 sys.exit(touches != ["proxmox_virtual_environment_container.linux[\"srv01\"]"])' || { echo "Le plan touche autre chose que srv01 : refus" >&2; exit 1; }
 
+# Guillemets simples voulus : les variables sont lues sur Proxmox, pas sur le PC.
+# shellcheck disable=SC2016
 reconstruire() {
   terraform -chdir=terraform apply -no-color -input=false "$PLAN" | tail -n 3 &&
   # La nouvelle machine a une nouvelle clé SSH. On la lit par Proxmox et non par le réseau, pour être sûr que c'est la bonne.
