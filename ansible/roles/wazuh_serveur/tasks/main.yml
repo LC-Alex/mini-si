@@ -1,0 +1,51 @@
+---
+- name: Installer de quoi vérifier le dépôt
+  ansible.builtin.apt:
+    name: [python3-debian, gnupg]
+    state: present
+
+- name: Ajouter le dépôt Wazuh signé
+  ansible.builtin.deb822_repository:
+    name: wazuh
+    types: deb
+    uris: https://packages.wazuh.com/4.x/apt/
+    suites: stable
+    components: main
+    signed_by: https://packages.wazuh.com/key/GPG-KEY-WAZUH
+  register: wazuh_serveur_depot
+
+- name: Installer wazuh-manager
+  ansible.builtin.apt:
+    name: "wazuh-manager={{ wazuh_version }}"
+    state: present
+    update_cache: "{{ wazuh_serveur_depot is changed }}"
+
+# Une mise à jour automatique casserait l'accord de version entre serveur et agents.
+- name: Figer la version
+  ansible.builtin.dpkg_selections:
+    name: wazuh-manager
+    selection: hold
+
+# Sans indexer ni tableau de bord, 2 Go de RAM suffisent au lieu de 8.
+- name: Désactiver ce qui a besoin de l'indexer
+  ansible.builtin.replace:
+    path: /var/ossec/etc/ossec.conf
+    regexp: '(<{{ item }}>\s*<enabled>)yes(</enabled>)'
+    replace: '\1no\2'
+  loop: [indexer, vulnerability-detection]
+  notify: Relancer Wazuh
+
+- name: Surveiller les fichiers de l'intranet en temps réel
+  ansible.builtin.copy:
+    src: agent.conf
+    dest: /var/ossec/etc/shared/default/agent.conf
+    owner: wazuh
+    group: wazuh
+    mode: "0660"
+  notify: Relancer Wazuh
+
+- name: Démarrer Wazuh
+  ansible.builtin.service:
+    name: wazuh-manager
+    enabled: true
+    state: started

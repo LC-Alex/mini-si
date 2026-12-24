@@ -1,0 +1,12 @@
+---
+all:
+  children:
+    serveurs:
+      hosts:
+        srv01: {ansible_host: 10.10.10.20}
+    siem:
+      hosts:
+        wazuh01: {ansible_host: 10.10.30.20}
+    administration:
+      hosts:
+        adm01: {ansible_connection: local}

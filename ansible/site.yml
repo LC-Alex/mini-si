@@ -1,0 +1,20 @@
+---
+- name: Socle commun
+  hosts: all
+  roles: [base]
+
+- name: SIEM
+  hosts: siem
+  roles: [wazuh_serveur]
+
+- name: Intranet
+  hosts: serveurs
+  roles: [web]
+
+- name: Agents Wazuh
+  hosts: serveurs:administration
+  roles: [wazuh_agent]
+
+- name: Sauvegarde
+  hosts: administration
+  roles: [sauvegarde]

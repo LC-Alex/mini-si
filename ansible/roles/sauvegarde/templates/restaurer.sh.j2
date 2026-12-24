@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Usage : mini-si-restaurer [identifiant]   (par défaut : la dernière sauvegarde)
+set -euo pipefail
+export RESTIC_REPOSITORY={{ depot_sauvegarde }} RESTIC_PASSWORD_FILE=/etc/mini-si/restic.mdp
+export XDG_CACHE_HOME=/var/cache
+CLE="${CLE_SSH:-/root/.ssh/id_ed25519}"
+HOTES="/root/.ssh/known_hosts"
+CIBLE="${CIBLE:-{{ ansible_user }}@{{ ip_srv }}:{{ dossier_donnees }}/}"
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+restic restore "${1:-latest}" --host srv01 --tag mini-si --target "$TMP" --quiet
+[ -s "$TMP/index.html" ] || { echo "Sauvegarde vide, rien n'a été restauré" >&2; exit 1; }
+# -rlt : garde le propriétaire et les droits posés par Ansible sur srv01.
+rsync -rlt --chmod=D2750,F640 -e "ssh -i $CLE -o UserKnownHostsFile=$HOTES -o BatchMode=yes" "$TMP/" "$CIBLE"
+echo "Restauration réussie"

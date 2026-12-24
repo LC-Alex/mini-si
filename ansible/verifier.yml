@@ -1,0 +1,44 @@
+---
+- name: Vérifier les services depuis adm01
+  hosts: administration
+  gather_facts: false
+  tasks:
+    - name: L'intranet répond
+      ansible.builtin.uri:
+        url: "http://{{ ip_srv }}/"
+        return_content: true
+      register: page
+      failed_when: "'Intranet mini-si' not in page.content"
+
+    - name: Le DNS et l'annuaire répondent
+      ansible.builtin.wait_for:
+        host: "{{ ip_dc }}"
+        port: "{{ item }}"
+        timeout: 5
+      loop: [53, 389]
+
+- name: Vérifier le cloisonnement depuis srv01
+  hosts: serveurs
+  gather_facts: false
+  tasks:
+    - name: Un serveur ne joint pas la machine d'administration en SSH
+      ansible.builtin.wait_for:
+        host: "{{ ip_adm }}"
+        port: 22
+        timeout: 4
+      register: essai
+      failed_when: essai is not failed
+
+- name: Vérifier les agents
+  hosts: siem
+  gather_facts: false
+  tasks:
+    - name: Lister les agents actifs
+      ansible.builtin.command: /var/ossec/bin/agent_control -l
+      register: agents
+      changed_when: false
+
+    - name: Les quatre machines sont actives
+      ansible.builtin.assert:
+        that: agents.stdout_lines | select('search', '(?i)' ~ item ~ '.*Active') | list | length == 1
+      loop: [adm01, srv01, dc01, pc01]

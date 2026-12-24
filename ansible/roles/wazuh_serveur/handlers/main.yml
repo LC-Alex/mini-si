@@ -1,0 +1,5 @@
+---
+- name: Relancer Wazuh
+  ansible.builtin.service:
+    name: wazuh-manager
+    state: restarted

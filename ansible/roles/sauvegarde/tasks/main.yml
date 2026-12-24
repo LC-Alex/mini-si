@@ -1,0 +1,73 @@
+---
+- name: Installer restic
+  ansible.builtin.apt:
+    name: restic
+    state: present
+
+- name: Créer les dossiers de sauvegarde
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  loop: ["{{ depot_sauvegarde }}", "{{ copie_sauvegarde }}", /etc/mini-si]
+
+# force: false -> un nouveau mot de passe rendrait les anciennes sauvegardes illisibles.
+- name: Générer le mot de passe du dépôt
+  ansible.builtin.copy:
+    dest: /etc/mini-si/restic.mdp
+    content: "{{ lookup('ansible.builtin.password', '/dev/null', length=32, chars=['ascii_letters', 'digits']) }}"
+    owner: root
+    group: root
+    mode: "0600"
+    force: false
+  no_log: true
+
+- name: Installer les scripts
+  ansible.builtin.template:
+    src: "{{ item }}.sh.j2"
+    dest: "/usr/local/sbin/mini-si-{{ item }}"
+    owner: root
+    group: root
+    mode: "0750"
+  loop: [sauvegarder, restaurer]
+
+- name: Créer le dépôt chiffré
+  ansible.builtin.command: restic init --repo {{ depot_sauvegarde }} --password-file /etc/mini-si/restic.mdp
+  args:
+    creates: "{{ depot_sauvegarde }}/config"
+
+- name: Planifier la sauvegarde de nuit
+  ansible.builtin.copy:
+    dest: "/etc/systemd/system/mini-si-sauvegarde.{{ item.type }}"
+    content: "{{ item.texte }}"
+    owner: root
+    group: root
+    mode: "0644"
+  loop:
+    - type: service
+      texte: |
+        [Unit]
+        Description=Sauvegarde du mini SI
+        [Service]
+        Type=oneshot
+        ExecStart=/usr/local/sbin/mini-si-sauvegarder
+    - type: timer
+      texte: |
+        [Unit]
+        Description=Sauvegarde quotidienne du mini SI
+        [Timer]
+        OnCalendar=daily
+        Persistent=true
+        [Install]
+        WantedBy=timers.target
+  loop_control:
+    label: "{{ item.type }}"
+
+- name: Activer la planification
+  ansible.builtin.systemd_service:
+    name: mini-si-sauvegarde.timer
+    enabled: true
+    state: started
+    daemon_reload: true

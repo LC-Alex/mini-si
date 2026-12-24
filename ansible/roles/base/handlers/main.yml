@@ -1,0 +1,10 @@
+---
+- name: Recharger SSH
+  ansible.builtin.service:
+    name: ssh
+    state: reloaded
+
+- name: Relancer journald
+  ansible.builtin.service:
+    name: systemd-journald
+    state: restarted

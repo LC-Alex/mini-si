@@ -1,0 +1,10 @@
+*.iso
+*.vmdk
+*.vmx
+*.retry
+.claude/settings.local.json
+.env
+.terraform/
+*.tfstate*
+*.auto.tfvars
+terraform.tfvars

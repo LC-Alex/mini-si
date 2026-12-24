@@ -1,0 +1,28 @@
+---
+- name: Installer les paquets communs
+  ansible.builtin.apt:
+    name: [openssh-server, unattended-upgrades, rsync]
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+    install_recommends: false
+
+- name: Refuser les connexions SSH par mot de passe
+  ansible.builtin.copy:
+    # 00- : pour chaque réglage, sshd garde la première valeur lue.
+    dest: /etc/ssh/sshd_config.d/00-mini-si.conf
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin prohibit-password
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Recharger SSH
+
+- name: Limiter la place prise par les journaux
+  ansible.builtin.lineinfile:
+    path: /etc/systemd/journald.conf
+    regexp: '^#?SystemMaxUse='
+    line: SystemMaxUse=200M
+  notify: Relancer journald

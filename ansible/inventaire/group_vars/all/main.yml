@@ -1,0 +1,28 @@
+---
+ansible_user: root
+ip_fw_admin: 10.10.30.1
+ip_dc: 10.10.10.10
+ip_srv: 10.10.10.20
+ip_adm: 10.10.30.10
+ip_wazuh: 10.10.30.20
+dossier_donnees: /srv/partage
+depot_sauvegarde: /var/backups/mini-si/restic
+copie_sauvegarde: /var/backups/mini-si/copie
+# L'agent ne doit jamais être plus récent que le serveur : une seule version pour les deux.
+wazuh_version: 4.14.9-1
+
+# Pare-feu. serveurs = opt1, postes = opt2. Tout ce qui n'est pas ici est bloqué.
+# La zone admin (lan) garde la règle d'OPNsense qui l'autorise à joindre les autres.
+prives: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16]
+flux:
+  - {nom: serveurs-wazuh, de: opt1, vers: "{{ ip_wazuh }}", proto: TCP, ports: ["1514", "1515"]}
+  - {nom: postes-wazuh, de: opt2, vers: "{{ ip_wazuh }}", proto: TCP, ports: ["1514", "1515"]}
+  - {nom: postes-intranet, de: opt2, vers: "{{ ip_srv }}", proto: TCP, ports: ["80"]}
+  - {nom: postes-ad, de: opt2, vers: "{{ ip_dc }}", proto: TCP/UDP, ports: ["53", "88", "389", "464"]}
+  - {nom: postes-ad-tcp, de: opt2, vers: "{{ ip_dc }}", proto: TCP, ports: ["135", "445", "636", "3268", "49152-65535"]}
+  - {nom: postes-heure, de: opt2, vers: "{{ ip_dc }}", proto: UDP, ports: ["123"]}
+sorties:
+  - {nom: internet-dns, proto: TCP/UDP, port: "53"}
+  - {nom: internet-http, proto: TCP, port: "80"}
+  - {nom: internet-https, proto: TCP, port: "443"}
+  - {nom: internet-heure, proto: UDP, port: "123"}

@@ -1,0 +1,5 @@
+---
+collections:
+  - name: https://github.com/O-X-L/ansible-opnsense.git
+    type: git
+    version: 26.7.11

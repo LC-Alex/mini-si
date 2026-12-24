@@ -1,0 +1,40 @@
+---
+- name: Installer nginx
+  ansible.builtin.apt:
+    name: nginx-light
+    state: present
+
+- name: Créer le dossier des données
+  ansible.builtin.file:
+    path: "{{ dossier_donnees }}"
+    state: directory
+    owner: "{{ ansible_user }}"
+    group: www-data
+    # 2 = setgid : un fichier restauré prend le groupe www-data, sinon nginx ne peut pas le lire.
+    mode: "2750"
+
+# force: false -> ne remplace jamais une donnée déjà présente ou restaurée.
+- name: Déposer la page de départ
+  ansible.builtin.copy:
+    src: index.html
+    dest: "{{ dossier_donnees }}/index.html"
+    owner: "{{ ansible_user }}"
+    group: www-data
+    mode: "0640"
+    force: false
+
+- name: Configurer le site
+  ansible.builtin.copy:
+    dest: /etc/nginx/sites-available/default
+    content: |
+      server {
+        listen 80 default_server;
+        server_tokens off;
+        root {{ dossier_donnees }};
+        index index.html;
+        location / { try_files $uri $uri/ =404; }
+      }
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Recharger nginx

@@ -1,0 +1,40 @@
+---
+- name: Installer de quoi vérifier le dépôt
+  ansible.builtin.apt:
+    name: [python3-debian, gnupg]
+    state: present
+
+- name: Ajouter le dépôt Wazuh signé
+  ansible.builtin.deb822_repository:
+    name: wazuh
+    types: deb
+    uris: https://packages.wazuh.com/4.x/apt/
+    suites: stable
+    components: main
+    signed_by: https://packages.wazuh.com/key/GPG-KEY-WAZUH
+  register: wazuh_agent_depot
+
+- name: Installer wazuh-agent
+  ansible.builtin.apt:
+    name: "wazuh-agent={{ wazuh_version }}"
+    state: present
+    update_cache: "{{ wazuh_agent_depot is changed }}"
+
+# Une mise à jour automatique casserait l'accord de version entre serveur et agents.
+- name: Figer la version
+  ansible.builtin.dpkg_selections:
+    name: wazuh-agent
+    selection: hold
+
+- name: Indiquer l'adresse du serveur
+  ansible.builtin.replace:
+    path: /var/ossec/etc/ossec.conf
+    regexp: '<address>[^<]*</address>'
+    replace: "<address>{{ ip_wazuh }}</address>"
+  notify: Relancer Wazuh
+
+- name: Démarrer l'agent
+  ansible.builtin.service:
+    name: wazuh-agent
+    enabled: true
+    state: started

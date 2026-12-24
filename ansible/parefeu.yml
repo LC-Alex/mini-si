@@ -1,0 +1,49 @@
+---
+# Ordre : flux internes autorisés, puis réseaux privés bloqués, puis Internet.
+# Une seule interface par règle : à plusieurs, OPNsense la rend « flottante » et la lit avant les autres.
+- name: Règles OPNsense
+  hosts: administration
+  gather_facts: false
+  module_defaults:
+    group/oxlorg.opnsense.all:
+      firewall: "{{ ip_fw_admin }}"
+      api_credential_file: /root/.mini-si/opnsense.key
+      ssl_ca_file: /root/.mini-si/opnsense-ca.pem
+    oxlorg.opnsense.rule:
+      reload: true  # sinon la règle est enregistrée mais pas appliquée
+  tasks:
+    - name: Autoriser les flux internes
+      oxlorg.opnsense.rule:
+        description: "mini-si {{ item.0.nom }} {{ item.1 }}"
+        match_fields: [description]
+        sequence: 100
+        interface: "{{ item.0.de }}"
+        protocol: "{{ item.0.proto }}"
+        destination_net: "{{ item.0.vers }}"
+        destination_port: "{{ item.1 }}"
+      loop: "{{ flux | subelements('ports') }}"
+      loop_control:
+        label: "{{ item.0.nom }} {{ item.1 }}"
+
+    - name: Bloquer et journaliser le reste vers les réseaux privés
+      oxlorg.opnsense.rule:
+        description: "mini-si bloque {{ item.0 }} {{ item.1 }}"
+        match_fields: [description]
+        sequence: 200
+        action: block
+        interface: "{{ item.0 }}"
+        destination_net: "{{ item.1 }}"
+        log: true
+      loop: "{{ ['opt1', 'opt2'] | product(prives) | list }}"
+
+    - name: Autoriser les sorties utiles vers Internet
+      oxlorg.opnsense.rule:
+        description: "mini-si {{ item.0 }} {{ item.1.nom }}"
+        match_fields: [description]
+        sequence: 300
+        interface: "{{ item.0 }}"
+        protocol: "{{ item.1.proto }}"
+        destination_port: "{{ item.1.port }}"
+      loop: "{{ ['opt1', 'opt2'] | product(sorties) | list }}"
+      loop_control:
+        label: "{{ item.0 }} {{ item.1.nom }}"

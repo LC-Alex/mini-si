@@ -1,0 +1,30 @@
+name: Contrôle
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  controle:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Tests et scripts
+        run: |
+          python3 -m unittest discover -s tests
+          shellcheck proxmox/*.sh
+      - name: Ansible
+        working-directory: ansible
+        run: |
+          pipx install --include-deps ansible-lint
+          ansible-galaxy collection install -r requirements.yml
+          ansible-playbook --syntax-check site.yml verifier.yml parefeu.yml
+          ansible-lint
+      # Terraform n'est pas dans l'image ubuntu-24.04 de GitHub.
+      - uses: hashicorp/setup-terraform@v4
+      - name: Terraform
+        working-directory: terraform
+        run: |
+          terraform fmt -check
+          terraform init -backend=false
+          terraform validate

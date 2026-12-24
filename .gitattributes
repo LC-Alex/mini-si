@@ -1,0 +1,2 @@
+# Les scripts bash ne marchent pas avec les fins de ligne de Windows.
+* text=auto eol=lf
